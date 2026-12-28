@@ -14,7 +14,7 @@ type Catalog = { models: Model[]; currency: string; simulated: boolean }
 export function service(readCatalog: () => Promise<Catalog>) {
   const app = new Hono()
   app.get("/health", (c) => {
-    c.header("X-Demo-Revision", "quote-20261228-b1")
+    c.header("X-Demo-Revision", "quote-20261228-b2")
     return c.json({ ok: true, service: "quote-hono" })
   })
   app.get("/", (c) =>
