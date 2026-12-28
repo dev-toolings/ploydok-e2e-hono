@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "quote-hono",
+      "name": "ploydok-e2e-hono",
       "dependencies": {
         "hono": "4.13.28",
       },
