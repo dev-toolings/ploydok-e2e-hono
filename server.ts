@@ -10,8 +10,13 @@ const app = service(async () => {
   return await res.json()
 })
 
-export default {
+export const server = Bun.serve({
   port: Number(Bun.env.PORT || 8080),
   hostname: "0.0.0.0",
   fetch: app.fetch,
-}
+})
+
+process.once("SIGTERM", () => {
+  // Stop accepting requests, but finish quotes already waiting on the catalogue.
+  void server.stop()
+})
