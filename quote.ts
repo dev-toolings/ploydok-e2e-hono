@@ -21,6 +21,7 @@ export function service(readCatalog: () => Promise<Catalog>) {
     c.json({
       service: "quote-hono",
       endpoint: "POST /v1/quote",
+      amounts: "euro cents",
       example: { model: "air-13", finish: "sky", memory: 16, storage: 256 },
     })
   )
